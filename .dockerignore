@@ -1,0 +1,9 @@
+**
+!dist/
+!dist/browser.js
+!dist/browser.css
+!dist/server.cjs
+!dist/THIRD-PARTY.txt
+!static/
+!static/**
+!Dockerfile

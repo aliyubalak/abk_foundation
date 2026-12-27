@@ -1,0 +1,98 @@
+ABK FOUNDATION
+JAMB UTME Tutorial Programme  |  Zamfara State
+Private review edition  |  27 December 2026
+
+1   OPEN THE WEBSITE ON YOUR COMPUTER
+
+    Open the website folder on your computer. This version starts with
+    the ABK logo. See HOSTING.md to include the private review data
+    before first use, or add photos and centres later in the portal.
+
+    Install Node.js 24 LTS or newer from https://nodejs.org/en/download
+    if needed. The site is already built. No npm install is needed.
+
+    On Windows, double-click START-WINDOWS.cmd in the extracted folder.
+    Keep the window open during review. On macOS or Linux, open a terminal
+    in this folder and run
+
+        node dist/server.cjs
+
+    Open http://127.0.0.1:3210/portal in a current browser with JavaScript
+    enabled. This address works only on this computer.
+
+2   CREATE YOUR ADMINISTRATOR SIGN-IN
+
+    The first launch creates a private file called data/setup-code.txt.
+    On Windows the launcher also tries to open the file in Notepad.
+    Paste the one-time code into the setup form. Enter your name and
+    username. Choose and confirm your own password of at least 15
+    characters. Save it in your password manager.
+
+    The website removes the setup file once the form succeeds. Close the
+    Notepad tab without saving. Keep the code and admin password private.
+    On subsequent visits use your ABK username and password.
+
+3   CREATE A COORDINATOR ACCOUNT
+
+    In the Administrator portal, select Coordinator accounts, then
+    Create account. Enter the person's full name, a unique username and
+    the assigned LGA. Use a separate account for each coordinator.
+    Multiple coordinators can work in the same LGA.
+
+    Usernames can contain 3 to 40 letters a-z, numbers, dots, underscores
+    and hyphens. Start with a letter or number. The site uses lower case.
+
+    Select Create account and copy the temporary details before closing
+    the window. The password appears once and expires in 24 hours. The
+    coordinator must choose a personal password at first sign-in.
+    The website sends no emails or messages. Once hosted, share the
+    /portal link and username directly with that person. Send the
+    temporary password through a separate private channel.
+
+    To practise locally, use a test account in a private browser window.
+    Set up real accounts on the hosted installation unless you plan to
+    transfer the complete database. A fresh installation is independent.
+
+    Use Refresh list to check activation. Reset password issues new details.
+    Suspend account ends access immediately. Edit account changes a name
+    or LGA and ends current sessions. Deleting an account leaves its
+    public profile and posts in place. Remove those separately if needed.
+
+4   MANAGE THE PROGRAMME
+
+    In Website content, use Manage to choose Homepage & foundation or
+    an LGA. Only the administrator can edit the homepage and manage logins.
+
+    - Use Edit information for homepage text, contact email and About.
+      Use Manage photos to replace or reorder the display photos.
+    - Choose an LGA and select Add centre for each venue. Enter its address,
+      timetable and student count. Leave an unconfirmed count blank. Zero
+      means a confirmed count of zero. The LGA total appears once every
+      listed centre has a count.
+    - Choose Add profile to list a tutor or coordinator publicly. This
+      does not grant sign-in access. List names only with permission.
+    - Use Add update for a notice or class report with up to eight photos.
+      Confirm photo permissions and supply descriptions. Keep individual
+      student details out of the notices. You can review the page through
+      View homepage or the link to the selected LGA.
+
+    Each coordinator can edit only their assigned LGA. Saved changes
+    appear immediately to people who can view the website. There is no
+    separate moderation queue.
+
+5   STOP, REOPEN AND BACK UP
+
+    Sign out and press Ctrl+C in the server window. Reopen from the same
+    folder to keep your work. Store a protected backup of the data folder
+    while the server is stopped. It contains all accounts and edits.
+    A message about experimental SQLite support can be informational.
+    If port 3210 is already in use, check for a running copy of this site.
+
+    This edition is separate from the original private review site. Later
+    changes do not sync between them. A fresh database lists all 14 LGAs
+    with five active areas. Confirm venue details, staff, photos and
+    counts before publication.
+
+    To give staff access on their phones, follow HOSTING.md. Keep the
+    website private during review. The guide also covers administrator
+    recovery, backups and an eventual public launch.
