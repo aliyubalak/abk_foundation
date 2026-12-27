@@ -1,0 +1,259 @@
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.privateHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 85px;
+  color: var(--deep);
+  font-size: 1.36rem;
+  background: white;
+}
+.privateHeader img {
+  width: 76px;
+  height: 76px;
+}
+.signin {
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+  padding: clamp(20px, 5vw, 72px) 5%;
+}
+.privateHeader + main .signin {
+  min-height: calc(100dvh - 85px);
+}
+.authShell {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  overflow: hidden;
+  width: min(100%, 940px);
+  border: 1px solid #dce3ec;
+  background: white;
+  border-radius: 21px;
+  box-shadow: 0 18px 52px #142e540e;
+}
+.authArt {
+  background-color: #0e254a;
+  background-image:
+    linear-gradient(180deg, #0e254a10 24%, #0e254ada 69%, #0e254a), none;
+  background-size: cover;
+  background-position: 54% center;
+  display: flex;
+  align-items: flex-end;
+  min-height: 450px;
+  color: white;
+  padding: 36px;
+}
+.authArt svg {
+  color: var(--gold);
+}
+.authArt strong {
+  font: 650 2rem var(--serif);
+  letter-spacing: -0.03em;
+  display: block;
+  margin-top: 15px;
+}
+.authArt span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.authArt span:last-child {
+  font-size: 0.92rem;
+  margin-top: 20px;
+}
+.authInfo {
+  padding: clamp(26px, 4vw, 52px);
+  align-self: center;
+  min-width: 0;
+}
+.authInfo h1 {
+  font-size: clamp(2rem, 3vw, 2.7rem);
+}
+.authInfo p {
+  margin-top: 12px;
+}
+.signForm {
+  display: grid;
+  gap: 18px;
+  margin: 22px 0 0;
+  min-width: 0;
+}
+.signForm label {
+  display: block;
+  min-width: 0;
+  font-weight: 650;
+  color: var(--deep);
+}
+.signForm .secretBox {
+  position: relative;
+  display: block;
+}
+.signForm .reveal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #52657a;
+}
+.signForm input,
+.signForm select {
+  display: block;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 12px 14px;
+  margin-top: 7px;
+  border: 1px solid #bfcbdc;
+  border-radius: 8px;
+}
+.signForm .secretBox input,
+.accountPop .signForm .secretBox input {
+  padding-right: 50px;
+}
+.signForm summary {
+  cursor: pointer;
+  font-weight: 620;
+  color: var(--green);
+  font-size: 0.95rem;
+}
+.signForm small {
+  font-size: 0.9rem;
+  color: var(--copy);
+}
+.staffTitle {
+  flex-wrap: wrap;
+}
+.staffTitle p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.staffTitle .rowBtns button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.staffTabs {
+  margin: 24px 0 16px;
+}
+.accountPop {
+  width: min(485px, 92vw);
+  padding: 0;
+  max-height: 90dvh;
+}
+.accountPop .signForm {
+  padding: 22px 26px;
+  margin: 0;
+  max-height: none;
+  display: grid;
+}
+.accountPop .editHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+}
+.accountPop .editHead h3 {
+  font-size: 1.25rem;
+}
+.accountPanel .filters {
+  margin: 21px 0;
+}
+.accountPanel .empty svg {
+  margin: 4px auto 18px;
+  color: var(--deep);
+}
+.accountRow {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 12px;
+  overflow-wrap: anywhere;
+}
+.accountRow .headrow {
+  margin-bottom: 0;
+}
+.accountRow .rowBtns {
+  margin-top: 7px;
+}
+.accountPanel .filters select {
+  min-width: 150px;
+}
+@media (max-width: 730px) {
+  .authShell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .authArt {
+    min-height: 116px;
+    padding: 16px 22px;
+    background-position: center 43%;
+    background-image: linear-gradient(90deg, #0c2145f5, #10295890), none;
+  }
+  .authArt svg,
+  .authArt span:last-child {
+    display: none;
+  }
+  .authArt strong {
+    font-size: 1.45rem;
+    margin: 0;
+  }
+  .signin {
+    padding: 20px 4% 35px;
+  }
+  .privateHeader {
+    min-height: 67px;
+    font-size: 1.1rem;
+  }
+  .privateHeader img {
+    width: 60px;
+    height: 60px;
+  }
+  .privateHeader + main .signin {
+    min-height: calc(100dvh - 67px);
+  }
+  .signForm {
+    gap: 14px;
+  }
+  .accountPop .signForm {
+    padding: 19px;
+  }
+  .accountPanel .filters select {
+    width: 100%;
+  }
+  .staffTabs button {
+    padding: 9px;
+    font-size: 0.85rem;
+  }
+}
+.authArt {
+  position: relative;
+  overflow: hidden;
+  background-color: #10284b;
+  background-image: radial-gradient(ellipse at 70% 20%, #21446f, #0b2040 85%);
+}
+.authArt:before {
+  content: "";
+  position: absolute;
+  background: url("/abk.webp") center 52%/134% no-repeat white;
+  border: 4px solid #dcae4e;
+  box-shadow: 0 0 0 11px #f3c85f15;
+  border-radius: 50%;
+  width: 180px;
+  height: 180px;
+  top: 24%;
+  left: 50%;
+  transform: translate(-50%, -22%);
+}
+.authArt > div {
+  z-index: 1;
+}
+@media (max-width: 730px) {
+  .authArt:before {
+    display: none;
+  }
+}
