@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Private ABK review. Review charges on Render before creating this service.
+services:
+  - type: web
+    name: abk-foundation
+    runtime: node
+    region: frankfurt
+    plan: 0.5c-512mb
+    branch: main
+    numInstances: 1
+    autoDeployTrigger: "off"
+    # Run the tested, self-contained release supplied in dist.
+    buildCommand: node --check dist/server.cjs && node --test --test-concurrency=1 test/access.mjs render-check.test.mjs
+    startCommand: test -d /var/data && test -w /var/data && exec node dist/server.cjs
+    healthCheckPath: /health
+    domains:
+      - abkfoundations.org
+    disk:
+      name: abk-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: "24.x"
+      - key: NODE_ENV
+        value: production
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: ABK_BIND_ALL
+        value: "1"
+      - key: ABK_ORIGIN
+        value: https://abkfoundations.org
+      - key: ABK_DATA_DIR
+        value: /var/data/abk
+      - key: ABK_PUBLIC
+        value: "0"
