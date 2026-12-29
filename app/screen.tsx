@@ -1,5 +1,6 @@
 import { Header, Footer } from "./navigation";
-import Page from "./page";
+import Page, { Tutorials } from "./page";
+import { ProgrammePage, ProgrammeGallery } from "./programmes";
 import Team from "./team/page";
 import About from "./about/page";
 import Updates from "./updates/page";
@@ -17,11 +18,30 @@ export function Site({ state: s }: { state: Screen }) {
     if (path === "/portal" && user) {
       const initial = p ? [p.home, ...p.districts] : [s.localDoc!];
       return (
-        <Portal user={user} initial={initial} accounts={s.accounts ?? []} />
+        <Portal
+          records={s.register}
+          user={user}
+          initial={initial}
+          accounts={s.accounts ?? []}
+        />
       );
     }
     if (p) {
-      if (path === "/") return <Page {...p} />;
+      if (path === "/") return <Page {...p} support={s.support!} />;
+      if (path === "/tutorials") return <Tutorials {...p} />;
+      if (path === "/gallery") return <ProgrammeGallery {...p} />;
+      if (
+        s.support &&
+        ["/mentoring", "/awards", "/scholarships", "/impact"].includes(path)
+      )
+        return (
+          <ProgrammePage
+            programme={p}
+            data={s.support}
+            path={path}
+            selected={s.year}
+          />
+        );
       if (path === "/about") return <About h={p.home} />;
       if (path === "/updates") return <Updates {...p} />;
       if (path === "/team")
@@ -50,7 +70,7 @@ export function Site({ state: s }: { state: Screen }) {
           <b>ABK Foundation</b>
         </div>
       ) : (
-        <Header path={path} signedIn={!!user} />
+        <Header path={path} />
       )}
       <main id="main">{content()}</main>
       {!gate && <Footer />}

@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef } from "react";
-import { BookOpen, MapPin, Search } from "lucide-react";
+import { GraduationCap, MapPin, Search } from "lucide-react";
 import { type District, type Home } from "./model";
 import { AreaCard } from "./ui";
 export function Hero({
@@ -15,7 +15,7 @@ export function Hero({
   return (
     <section
       className={photo.src === "/abk.webp" ? "hero crestHero" : "hero"}
-      aria-label="Tutorial programme"
+      aria-label="ABK Foundation programmes"
       onTouchStart={(e) => (start.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         const diff = start.current - e.changedTouches[0].clientX;
@@ -48,13 +48,13 @@ export function Hero({
           <h1>{home.title}</h1>
           <p>{home.subtitle}</p>
           <div className="actions">
-            <a href="#centres" className="btn gold">
+            <a href="/tutorials#centres" className="btn gold">
               <MapPin size={20} />
-              Find a Centre
+              Find a tutorial centre
             </a>
-            <a href="#subjects" className="btn glass">
-              <BookOpen size={21} />
-              Explore Subjects
+            <a href="/scholarships" className="btn glass">
+              <GraduationCap size={21} />
+              Explore scholarships
             </a>
           </div>
         </div>

@@ -19,6 +19,7 @@ import {
   type Story,
   type Centre,
 } from "./model";
+import { channels } from "./support";
 import { Gallery } from "./gallery";
 export function Status({ active }: { active: boolean }) {
   return (
@@ -171,7 +172,9 @@ export function News({ posts }: { posts: Post[] }) {
           <div className="byline">
             <Megaphone size={18} />
             {s.scope === "home" ? (
-              "ABK Foundation"
+              <a href={"/" + (s.channel || "tutorials")}>
+                {channels[s.channel || "tutorials"]}
+              </a>
             ) : (
               <a href={pathFor(s.scope)}>{s.scope} LGA</a>
             )}

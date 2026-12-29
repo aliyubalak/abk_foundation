@@ -40,6 +40,7 @@ export type Person = {
   centre: string;
 };
 export type Story = {
+  channel?: import("./support").Channel;
   id: string;
   title: string;
   body: string;
@@ -80,6 +81,9 @@ export type Identity = {
   temporary: boolean;
 };
 export type Screen = {
+  support?: import("./support").PublicSupport;
+  register?: import("./support").Register;
+  year?: number;
   path: string;
   subject: string;
   user: Identity | null;
@@ -122,16 +126,17 @@ export const stock = [
 export const defaults: Home = {
   scope: "home",
   revision: 0,
-  title: "JAMB UTME\nTutorial Programme",
+  title: "Supporting students\nfrom UTME to university",
   subtitle:
-    "Helping students prepare for the JAMB UTME with tutorials in six subjects across all 14 LGAs of Zamfara State.",
+    "ABK Foundation helps students prepare for the UTME, rewards high scores and funds undergraduate study at Nigerian universities.",
   photos: stock.slice(0, 3),
   about:
-    "ABK Foundation organises JAMB UTME tutorials for students across all 14 local government areas of Zamfara State. Students can find their nearest tutorial centre, see when classes take place and meet the tutors and coordinators who run them.",
+    "ABK Foundation supports students from exam preparation through undergraduate study. We organise JAMB UTME tutorials across the 14 local government areas of Zamfara State, provide mentoring, recognise high UTME scores and sponsor exceptional students at Nigerian universities. The foundation has sponsored students since 2024.",
   contact: "",
   news: [
     {
       id: "launch",
+      channel: "tutorials",
       date: "",
       title: "Tutorials begin in five LGAs",
       body: "Classes have started in Gummi, Anka, Tsafe, Bungudu and Zurmi. Check your LGA page for venue details, class times and announcements from your coordinator.",

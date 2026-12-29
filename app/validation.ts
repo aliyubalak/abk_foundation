@@ -7,6 +7,9 @@ const photo = z.object({ src: required(140), alt: required(180) }).strict();
 const article = z
   .object({
     id,
+    channel: z
+      .enum(["tutorials", "mentoring", "awards", "scholarships", "impact"])
+      .optional(),
     title: required(110),
     body: required(4000),
     date: z.union([z.string().date(), z.literal("")]),
@@ -58,12 +61,14 @@ export const districtSchema = z
     people: z.array(person).max(500),
   })
   .strict()
-  .refine((d) =>
-    d.people.every(
-      (p) =>
-        (!p.centre || d.centres.some((c) => c.id === p.centre)) &&
-        (p.role !== "Tutor" || p.subjects.length > 0),
-    ),
+  .refine(
+    (d) =>
+      d.news.every((n) => !n.channel || n.channel === "tutorials") &&
+      d.people.every(
+        (p) =>
+          (!p.centre || d.centres.some((c) => c.id === p.centre)) &&
+          (p.role !== "Tutor" || p.subjects.length > 0),
+      ),
   );
 export function authorised(user: Identity, scope: string) {
   return scope === "home"
