@@ -101,7 +101,7 @@ export function PhotoFields({
       <p>
         {homepage
           ? "The first photo appears when the page opens. Choose landscape photos with the subject near the centre. Keep at least one photo."
-          : "Add up to eight photos from this tutorial."}{" "}
+          : "Add up to eight photos for this update."}{" "}
         JPEG, PNG or WebP up to 18 MB each.
       </p>
       <input type="hidden" name="photos" value={JSON.stringify(photos)} />

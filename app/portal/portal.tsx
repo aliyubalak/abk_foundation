@@ -10,7 +10,9 @@ import {
   type Account,
 } from "../model";
 import { Editor, send, type Edit, type Doc } from "./editor";
-import { Accounts, StaffBar } from "./accounts";
+import { SupportPanel } from "./support-panel";
+import { type Register } from "../support";
+import { Accounts, StaffBar, type AdminTab } from "./accounts";
 import { Status } from "../ui";
 
 function Row({
@@ -45,13 +47,16 @@ export function Portal({
   initial,
   user,
   accounts,
+  records,
 }: {
   initial: Doc[];
   user: Identity;
+  records?: Register;
   accounts: Account[];
 }) {
   const admin = user.admin;
-  const [showAccounts, setAccounts] = useState(false);
+  const [tab, setTab] = useState<AdminTab>("content");
+  const [book, store] = useState(records);
   const [docs, setDocs] = useState(initial);
   const [users, setUsers] = useState(accounts);
   const [scope, choose] = useState(initial[0].scope);
@@ -92,8 +97,19 @@ export function Portal({
   return (
     <section className="tint portal">
       <div className="wrap">
-        <StaffBar user={user} showing={showAccounts} switchTab={setAccounts} />
-        {admin && showAccounts ? (
+        <StaffBar user={user} showing={tab} switchTab={setTab} />
+        {admin && tab === "support" && book ? (
+          <SupportPanel
+            book={book}
+            store={store}
+            docs={docs}
+            openAlbum={(scope, item) => {
+              choose(scope);
+              setTab("content");
+              open({ type: "story", item });
+            }}
+          />
+        ) : admin && tab === "accounts" ? (
           <Accounts
             accounts={users}
             update={setUsers}
@@ -319,7 +335,7 @@ export function Portal({
                   <button
                     type="button"
                     className="btn outline"
-                    onClick={() => setAccounts(true)}
+                    onClick={() => setTab("accounts")}
                   >
                     Manage {scope} accounts
                   </button>

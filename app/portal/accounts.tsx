@@ -18,7 +18,7 @@ import { areas, type Account, type Identity } from "../model";
 type Issued = { username: string; password: string; expires: number };
 type Action = "create" | "edit" | "suspend" | "enable" | "reset" | "delete";
 type Dialog = { action: Action; account?: Account };
-async function request(path: string, data: unknown) {
+export async function request(path: string, data: unknown) {
   const res = await fetch("/api/" + path, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-ABK-Edit": "1" },
@@ -271,14 +271,15 @@ export function SignIn({
     </section>
   );
 }
+export type AdminTab = "content" | "accounts" | "support";
 export function StaffBar({
   user,
   showing,
   switchTab,
 }: {
   user: Identity;
-  showing: boolean;
-  switchTab: (b: boolean) => void;
+  showing: AdminTab;
+  switchTab: (b: AdminTab) => void;
 }) {
   const [change, open] = useState(false);
   return (
@@ -307,10 +308,22 @@ export function StaffBar({
       </div>
       {user.admin && (
         <div className="tabs staffTabs">
-          <button aria-pressed={!showing} onClick={() => switchTab(false)}>
+          <button
+            aria-pressed={showing === "content"}
+            onClick={() => switchTab("content")}
+          >
             Website content
           </button>
-          <button aria-pressed={showing} onClick={() => switchTab(true)}>
+          <button
+            aria-pressed={showing === "support"}
+            onClick={() => switchTab("support")}
+          >
+            Programmes &amp; impact
+          </button>
+          <button
+            aria-pressed={showing === "accounts"}
+            onClick={() => switchTab("accounts")}
+          >
             Coordinator accounts
           </button>
         </div>
