@@ -14,7 +14,8 @@
 }
 .hero:not(.crestHero) .heroimg {
   width: 49.7%;
-  object-position: center bottom;
+  /* Keep the classroom in view when a portrait photo fills a wide banner. */
+  object-position: 50% 20%;
 }
 .hero h1 {
   font-size: clamp(2rem, 3.38vw, 3.12rem);
@@ -424,7 +425,6 @@
     inset: auto;
     width: 100%;
     height: clamp(186px, 59vw, 322px);
-    object-position: 50% 57%;
     z-index: 0;
   }
   .herowrap {
