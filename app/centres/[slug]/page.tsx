@@ -13,7 +13,7 @@ export default function LGA({ d }: { d: District }) {
     <>
       <div className="intro">
         <div className="wrap">
-          <a className="inline" href="/#centres">
+          <a className="inline" href="/tutorials#centres">
             All tutorial centres
           </a>
           <div className="titleline">

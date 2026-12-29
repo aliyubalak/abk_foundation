@@ -1,0 +1,518 @@
+/* Foundation navigation and programme pages */
+.nav nav {
+  gap: clamp(15px, 1.74vw, 27px);
+}
+.footnav nav {
+  gap: 12px 22px;
+  justify-content: flex-end;
+}
+.hero {
+  background-color: #10294d;
+}
+.hero:not(.crestHero):after {
+  display: none;
+}
+.hero:not(.crestHero) .heroimg {
+  width: 49.7%;
+  object-position: center bottom;
+}
+.hero h1 {
+  font-size: clamp(2rem, 3.38vw, 3.12rem);
+  line-height: 1.14;
+  letter-spacing: -0.036em;
+}
+.herowrap {
+  min-height: clamp(408px, 35vw, 570px);
+  padding: 54px 0 65px;
+}
+.herocopy {
+  width: 48%;
+  max-width: 48%;
+}
+.hero .actions {
+  gap: 12px;
+}
+.hero .actions .btn {
+  padding: 12px 17px;
+  font-size: 0.97rem;
+}
+.hero .btn.gold {
+  background: #edc36c;
+}
+.hero .btn.gold:hover {
+  background: #ffcf75;
+}
+.hero .dots {
+  bottom: 15px;
+}
+.choices {
+  padding: clamp(36px, 4.4vw, 70px) 0;
+}
+.pathways,
+.guideGrid,
+.impactStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.45vw, 22px);
+  margin-top: 26px;
+}
+.pathway,
+.guide {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(19px, 1.8vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.pathway:hover {
+  border-color: #b5c6dc;
+  box-shadow: 0 10px 26px #112a4d0e;
+}
+.pathway > span {
+  display: grid;
+  place-items: center;
+  background: var(--mint);
+  border-radius: 50%;
+  height: 52px;
+  width: 52px;
+  color: #1b4573;
+  margin-bottom: 5px;
+}
+.pathway:nth-child(n + 3) > span {
+  background: #fcf5e6;
+  color: #885b13;
+}
+.pathway h3,
+.guide h3,
+.historyBand h3,
+.detail h3 {
+  font: 660 clamp(1.28rem, 1.78vw, 1.76rem)/1.2 var(--serif);
+  letter-spacing: -0.03em;
+  color: var(--deep);
+}
+.pathway p,
+.guide p {
+  color: #3b5272;
+  margin-bottom: 12px;
+}
+.pathway b,
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1b4573;
+  font-weight: 720;
+  line-height: 1.3;
+}
+.pathway b,
+.guide .more {
+  margin-top: auto;
+}
+.pathway:hover b,
+.more:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.historyBand,
+.applyBanner {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: #fcf5e6;
+  border-radius: 14px;
+  margin-top: 30px;
+  padding: clamp(20px, 2.4vw, 34px);
+}
+.historyBand h3 {
+  font-size: clamp(1.46rem, 2.3vw, 2.15rem);
+  margin: 6px 0 14px;
+}
+.kicker {
+  color: #835910;
+  font-size: 0.82rem;
+  font-weight: 780;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+.historyBand nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.historyBand nav a {
+  font: 660 clamp(1.35rem, 2.45vw, 2.32rem) var(--serif);
+  color: #895c10;
+  letter-spacing: -0.025em;
+  padding: 4px clamp(14px, 2vw, 32px);
+}
+.historyBand nav a + a {
+  border-left: 1px solid #e5d6b6;
+}
+.historyBand nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.quicklinks,
+.yearNav {
+  display: flex;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.quicklinks a {
+  font-weight: 680;
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.programmeIntro {
+  background: var(--deep);
+  padding: clamp(38px, 4.6vw, 78px) 0;
+  color: white;
+}
+.programmeIntro h1 {
+  color: white;
+  margin: 11px 0 17px;
+  line-height: 1.12;
+}
+.programmeIntro .kicker {
+  color: #f5cc78;
+}
+.programmeIntro p {
+  color: #eef4fd;
+  max-width: 780px;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+.programmeIntro .actions,
+.yearNav {
+  margin-top: 26px;
+  gap: 11px;
+}
+.yearNav a {
+  color: white;
+  font-size: 1.08rem;
+  font-weight: 685;
+  border-radius: 8px;
+  display: block;
+  padding: 10px 22px;
+  border: 1px solid #7286a0;
+}
+.yearNav a[aria-current],
+.yearNav a:hover {
+  color: var(--deep);
+  background: #eec473;
+  border-color: #eec473;
+}
+.programmeContent .quicklinks,
+.scholarStories {
+  margin-top: 36px;
+}
+.programmeContent .notice {
+  margin-top: 22px;
+  padding: 16px 20px;
+  background: var(--mist);
+  border-left: 4px solid #e1ad47;
+}
+.programmeContent + .block {
+  padding-top: 10px;
+}
+.guideGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.programmeContent > .guideGrid:first-child {
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+.guide {
+  padding: 30px;
+}
+.guide > svg {
+  color: #965f0e;
+}
+.guide .more {
+  padding-top: 10px;
+}
+.details .detail {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 24px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+.details .detail:first-child {
+  padding-top: 0;
+}
+.detail p {
+  font-size: 1.08rem;
+}
+.applyBanner {
+  font-size: 1.04rem;
+  font-weight: 630;
+}
+.impactStats {
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  margin-block: 20px;
+}
+.impactStats > div {
+  padding: 18px;
+  border-radius: 12px;
+  background: #f0f5fb;
+  display: grid;
+  gap: 5px;
+  font-size: 0.95rem;
+}
+.impactStats strong {
+  font: 690 2rem/1.1 var(--serif);
+  color: var(--deep);
+}
+.programmeContent,
+.programmeIntro,
+.supportPanel,
+.itemRow {
+  overflow-wrap: anywhere;
+}
+.registerMenu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 10px 0 25px;
+  border-bottom: 1px solid #ccd5e3;
+}
+.registerMenu button {
+  border-bottom: 3px solid transparent;
+  font-weight: 620;
+  padding: 8px 0 10px;
+  color: var(--copy);
+}
+.registerMenu button[aria-pressed="true"] {
+  border-color: #bd851a;
+  color: var(--deep);
+}
+.registerMenu button:hover {
+  color: #11294a;
+}
+.supportPanel .yearTools {
+  flex-wrap: wrap;
+}
+.yearTools label {
+  font-weight: 650;
+}
+.yearTools select {
+  margin-left: 10px;
+}
+.supportPanel .itemRow {
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.supportPanel .rowBtns {
+  flex-shrink: 1;
+  margin-top: 10px;
+}
+.supportPanel .search {
+  margin: 14px 0;
+}
+.supportPanel ol {
+  color: #415470;
+  line-height: 1.6;
+  padding-left: 23px;
+  margin-bottom: 10px;
+}
+.supportPanel ol li + li {
+  margin-top: 8px;
+}
+.supportPanel .supportHistory {
+  display: block;
+  text-align: left;
+  margin: 6px 0;
+}
+.splitFields {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.splitFields label {
+  min-width: 0;
+}
+.supportPanel .editBody h3 {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .nav nav {
+    gap: 12px;
+  }
+  .nav nav a {
+    font-size: 0.86rem;
+  }
+  .nav {
+    width: 94%;
+    gap: 10px;
+  }
+  .hero .actions .btn {
+    font-size: 0.88rem;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 1150px) {
+  .footnav nav {
+    justify-content: flex-start;
+  }
+  .pathways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  .hero .actions .btn {
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: 0.92rem;
+  }
+  .hero .actions {
+    margin-top: 19px;
+  }
+  .herowrap {
+    padding-block: 42px 55px;
+  }
+  .guideGrid {
+    grid-template-columns: 1fr;
+  }
+  .guide {
+    padding: 22px;
+  }
+  .historyBand nav a:first-child {
+    padding-left: 0;
+  }
+  .nav nav.open {
+    max-height: calc(100dvh - 75px);
+    overflow: auto;
+  }
+}
+@media (max-width: 760px) {
+  .hero h1 {
+    font-size: clamp(1.75rem, 4.5vw, 2rem);
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .hero .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .details .detail {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .impactStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .yearNav a {
+    font-size: 1rem;
+    padding: 9px 14px;
+  }
+}
+@media (max-width: 640px) {
+  .hero:not(.crestHero) .heroimg {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(186px, 59vw, 322px);
+    object-position: 50% 57%;
+    z-index: 0;
+  }
+  .herowrap {
+    padding: 27px 0 48px;
+  }
+  .herocopy {
+    width: 100%;
+    max-width: 100%;
+  }
+  .hero h1 {
+    font-size: clamp(1.48rem, 7.42vw, 2.55rem);
+    margin: 12px 0 15px;
+  }
+  .hero p {
+    max-width: 100%;
+  }
+  .hero .actions .btn {
+    flex: 1 0 100%;
+  }
+  .hero .actions {
+    display: grid;
+    gap: 9px;
+  }
+  .hero .dots {
+    bottom: 8px;
+  }
+  .pathways {
+    grid-template-columns: 1fr;
+  }
+  .pathway {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    align-items: center;
+    gap: 8px 13px;
+    padding: 18px;
+  }
+  .pathway > span {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 0;
+  }
+  .pathway svg {
+    max-width: 23px;
+  }
+  .pathway p,
+  .pathway b {
+    grid-column: 2;
+    font-size: 0.96rem;
+    margin: 0;
+  }
+  .pathway h3 {
+    font-size: 1.36rem;
+  }
+  .historyBand {
+    gap: 14px;
+  }
+  .historyBand nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .historyBand nav a {
+    flex: 1;
+    text-align: center;
+    padding: 4px 10px;
+  }
+  .historyBand nav a:first-child {
+    padding-left: 10px;
+  }
+  .programmeIntro .actions .btn {
+    flex: 1 0 100%;
+  }
+  .impactStats > div {
+    padding: 13px;
+    font-size: 0.87rem;
+  }
+  .registerMenu {
+    gap: 3px 14px;
+    font-size: 0.92rem;
+  }
+  .yearTools label,
+  .splitFields {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .yearTools select {
+    margin: 6px 0 0;
+  }
+  .supportPanel .yearTools {
+    align-items: flex-end;
+  }
+}

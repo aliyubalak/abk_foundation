@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { channels, type Channel } from "../support";
 import { X } from "lucide-react";
 import {
   subjects,
@@ -61,6 +62,7 @@ function toDocument(doc: Doc, edit: Edit, data: FormData): Doc {
   if (edit.type === "story") {
     const story = {
       id,
+      channel: (value("channel") || "tutorials") as Channel,
       title: value("title"),
       body: value("body"),
       date: value("date"),
@@ -376,6 +378,21 @@ export function Editor({
           )}
           {edit.type === "story" && (
             <>
+              {doc.scope === "home" && (
+                <label>
+                  Programme
+                  <select
+                    name="channel"
+                    defaultValue={edit.item?.channel || "tutorials"}
+                  >
+                    {Object.entries(channels).map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               <label>
                 Headline
                 <input

@@ -29,6 +29,7 @@ import {
   hasOwner,
   type Fields,
 } from "./auth";
+import { changeRegister, register, publicSupport } from "./support";
 import { save } from "./content";
 
 const root = join(__dirname, "..");
@@ -45,7 +46,13 @@ if (
     "Use a bare HTTPS origin without a trailing slash, or leave ABK_ORIGIN unset for a local preview.",
   );
 const routes: Record<string, string> = {
-  "/": "JAMB UTME Tutorials in Zamfara State",
+  "/": "JAMB UTME tutorials, awards and scholarships in Zamfara",
+  "/tutorials": "JAMB UTME Tutorials",
+  "/mentoring": "Mentoring",
+  "/awards": "ABK Prize for Academic Excellence",
+  "/scholarships": "Undergraduate Scholarships",
+  "/impact": "Our Impact",
+  "/gallery": "Programme Gallery",
   "/about": "About",
   "/portal": "Staff portal",
   "/team": "Tutors & Coordinators",
@@ -139,7 +146,8 @@ async function post(
     return json(res, await save(session, form));
   }
   if (!type.startsWith("application/json")) throw new Failure("Expected JSON.");
-  const raw = await input(req, 8192);
+  if (path === "/api/support") requireUser(session, true);
+  const raw = await input(req, path === "/api/support" ? 65000 : 8192);
   let data: Fields;
   try {
     data = JSON.parse(raw.toString());
@@ -147,6 +155,7 @@ async function post(
   } catch {
     throw new Failure("Invalid request.");
   }
+  if (path === "/api/support") return json(res, changeRegister(session, data));
   const ip =
     process.env.ABK_PROXY === "1"
       ? String(req.headers["x-real-ip"] || "proxy").slice(0, 64)
@@ -237,9 +246,20 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
       if (user?.admin) {
         state.programme = programme();
         state.accounts = listAccounts();
+        state.register = register();
       } else if (user?.scope)
         state.localDoc = documentFor(user.scope) as District;
-    } else state.programme = programme();
+    } else {
+      state.programme = programme();
+      if (
+        ["/", "/impact", "/awards", "/mentoring", "/scholarships"].includes(
+          path,
+        )
+      ) {
+        state.support = publicSupport();
+        state.year = Number(url.searchParams.get("year")) || undefined;
+      }
+    }
   }
   if (!mayView || path === "/portal" || boot)
     res.setHeader("X-Robots-Tag", "noindex, nofollow");
@@ -256,11 +276,11 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     res,
     '<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
       title +
-      ' | ABK Foundation</title><meta name="description" content="JAMB UTME tutorial centres, tutors and news from ABK Foundation in Zamfara State."><link rel="icon" href="/abk.webp"><link rel="stylesheet" href="/browser.css"></head><body><div id="root">' +
+      ' | ABK Foundation</title><meta name="description" content="Find JAMB UTME tutorials in Zamfara State, mentoring, academic awards and undergraduate scholarships at Nigerian universities."><link rel="icon" href="/abk.webp"><link rel="stylesheet" href="/browser.css?v=2"></head><body><div id="root">' +
       html +
       '</div><script id="initial" type="application/json">' +
       data +
-      '</script><script src="/browser.js" defer></script></body></html>',
+      '</script><script src="/browser.js?v=2" defer></script></body></html>',
     "text/html; charset=utf-8",
     exists ? 200 : 404,
   );

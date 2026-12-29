@@ -5,10 +5,11 @@ import { UserRound, Menu, X, MapPin } from "lucide-react";
 
 const menu = [
   ["Home", "/"],
-  ["Centres", "/#centres"],
-  ["Subjects", "/#subjects"],
-  ["Tutors & Coordinators", "/team"],
-  ["Updates", "/updates"],
+  ["UTME Tutorials", "/tutorials"],
+  ["Mentoring", "/mentoring"],
+  ["UTME Awards", "/awards"],
+  ["Scholarships", "/scholarships"],
+  ["Our Impact", "/impact"],
   ["About", "/about"],
 ];
 function Logo() {
@@ -28,29 +29,14 @@ function Logo() {
     </a>
   );
 }
-export function Header({
-  path,
-  signedIn,
-}: {
-  path: string;
-  signedIn: boolean;
-}) {
+export function Header({ path }: { path: string }) {
   const [open, toggle] = useState(false);
-  const [hash, setHash] = useState("");
+  const active =
+    path.startsWith("/centres/") || path === "/team" ? "/tutorials" : path;
   useEffect(() => {
-    const update = () => {
-      setHash(window.location.hash);
-      toggle(false);
-    };
-    update();
-    window.addEventListener("hashchange", update);
-    return () => window.removeEventListener("hashchange", update);
+    if (path === "/" && ["#subjects", "#centres"].includes(location.hash))
+      location.replace("/tutorials" + location.hash);
   }, [path]);
-  const active = path.startsWith("/centres/")
-    ? "/#centres"
-    : path === "/" && ["#centres", "#subjects"].includes(hash)
-      ? "/" + hash
-      : path;
   return (
     <header
       className="top"
@@ -74,7 +60,7 @@ export function Header({
         </nav>
         <a href="/portal" className="btn login" onClick={() => toggle(false)}>
           <UserRound size={18} strokeWidth={2} />
-          <span>{signedIn ? "Staff portal" : "Coordinator Login"}</span>
+          <span>Staff portal</span>
         </a>
         <button
           className="burger"
@@ -96,7 +82,12 @@ export function Footer() {
         <div className="footnav">
           <Logo />
           <nav aria-label="Footer">
-            {menu.slice(1).map(([title, url]) => (
+            {[
+              ...menu.slice(1),
+              ["Updates", "/updates"],
+              ["Gallery", "/gallery"],
+              ["Tutors & Coordinators", "/team"],
+            ].map(([title, url]) => (
               <a key={url} href={url}>
                 {title}
               </a>
