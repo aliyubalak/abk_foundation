@@ -100,7 +100,23 @@ export function documentFor(scope: string): Home | District {
     .prepare("SELECT content FROM programme WHERE scope=?")
     .get(scope);
   if (!row) throw new Failure("Unknown page.", 404);
-  return JSON.parse(String(row.content));
+  const doc = JSON.parse(String(row.content));
+  // Leave custom headings, existing photos and all programme records intact.
+  if (scope === "home") {
+    if (doc.title === "JAMB UTME\nTutorial Programme")
+      doc.title = defaults.title;
+    if (
+      doc.subtitle ===
+      "Helping students prepare for the JAMB UTME with tutorials in six subjects across all 14 LGAs of Zamfara State."
+    )
+      doc.subtitle = defaults.subtitle;
+    if (
+      doc.about ===
+      "ABK Foundation organises JAMB UTME tutorials for students across all 14 local government areas of Zamfara State. Students can find their nearest tutorial centre, see when classes take place and meet the tutors and coordinators who run them."
+    )
+      doc.about = defaults.about;
+  }
+  return doc;
 }
 export function programme(): Programme {
   const home = documentFor("home") as Home;
