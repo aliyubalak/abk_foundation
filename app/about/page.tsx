@@ -19,11 +19,11 @@ export default function About({ h }: { h: Home }) {
               </p>
             )}
             <div className="actions">
-              <a className="btn" href="/#centres">
+              <a className="btn" href="/tutorials#centres">
                 <MapPin size={18} />
                 Find a Centre
               </a>
-              <a className="btn outline" href="/#subjects">
+              <a className="btn outline" href="/tutorials#subjects">
                 <BookOpen size={18} />
                 Explore Subjects
               </a>
@@ -36,19 +36,20 @@ export default function About({ h }: { h: Home }) {
         <div className="wrap reading">
           <h2>Finding a tutorial</h2>
           <p className="prose">
-            Start with the <a href="/#centres">centre directory</a> and choose
-            your local government area. An active status means classes have
-            started in that LGA. Check the venue and timetable before
+            Start with the <a href="/tutorials#centres">centre directory</a> and
+            choose your local government area. An active status means classes
+            have started in that LGA. Check the venue and timetable before
             travelling. A pending enrolment figure means the centre has yet to
             report its student count.
           </p>
           <h2 id="photos">Photos and student privacy</h2>
           <p className="prose">
-            The directory shows student numbers by centre. Staff should keep
-            student names, exam registration numbers and personal contact
-            details out of public updates. Coordinators must confirm permission
-            to share photos, including guardian permission for anyone under 18.
-            To request a correction or the removal of a photo, contact{" "}
+            The directory shows student numbers by centre. ABK publishes
+            individual award and scholarship stories only with permission. Staff
+            should keep student names, exam registration numbers and personal
+            contact details out of public updates. Coordinators must confirm
+            permission to share photos, including guardian permission for anyone
+            under 18. To request a correction or the removal of a photo, contact{" "}
             {h.contact ? (
               <a href={"mailto:" + h.contact}>ABK Foundation</a>
             ) : (
